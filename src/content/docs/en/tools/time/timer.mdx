@@ -1,0 +1,22 @@
+---
+title: Timer
+description: Count down from any duration with a sound, an optional notification and the time left in the tab title.
+---
+
+import ToolEmbed from '~/components/ToolEmbed.astro';
+
+Set a duration or use a preset, and get an alert when it ends.
+
+<ToolEmbed slug="timer" />
+
+## Alerts
+
+The sound plays at the end if **Sound** is on. **Notification** asks the browser for permission the first time.
+
+## Share a timer
+
+The duration, in seconds, stays in the URL: `?duration=1500` opens a 25-minute timer. It does not start by itself, because browsers only allow sound after a click.
+
+## Background tabs
+
+The countdown keeps working in a background tab. Reloading or closing the page stops it, and it cannot ring while the computer sleeps.

@@ -1,0 +1,33 @@
+---
+title: Generador de paletas de colores
+description: Convierte un color en paletas primaria, complementaria, análoga y triádica con diez tonos cada una, listas para CSS, JSON o MUI.
+---
+
+import ToolEmbed from '~/components/ToolEmbed.astro';
+
+Elige un color primario, o uno al azar, para obtener cuatro paletas con tonos del 900 al 50.
+
+<ToolEmbed slug="palette" />
+
+## Elegir un color
+
+La tira muestra los diez tonos del color actual: haz clic en uno para volverlo el primario. Arrastra dentro del panel para cambiar la saturación y el brillo, y usa la barra de abajo para el tono. Las paletas cambian mientras arrastras. Con el teclado, las flechas mueven el panel un 1 %, o un 10 % con Shift.
+
+## Paletas
+
+| Paleta         | Giro del tono |
+| -------------- | ------------- |
+| Primaria       | 0°            |
+| Complementaria | 180°          |
+| Análoga        | −30° y +30°   |
+| Triádica       | +60° y +120°  |
+
+El círculo marca el color base exacto de cada fila. Haz clic en cualquier tono para copiarlo. Los giros siguen la herramienta de color de Material 2; una tríada clásica usa 120° y 240°.
+
+## Tonos
+
+La base toma el tono del color más cercano en las paletas de Material, comparado con CIEDE2000. Los otros nueve siguen esa paleta, ajustados a la luminosidad, el croma y el tono de tu color. Al comparar ocho colores con la herramienta de Material 2, cada tono quedó a 2 puntos o menos por canal RGB.
+
+## Exportar
+
+Exporta una fila o todas como variables CSS, JSON o un objeto `palette` de MUI. La salida MUI siempre es HEX; `light` y `dark` están a dos tonos de `main`.

@@ -70,6 +70,10 @@ export const toolLoaders: Record<string, () => Promise<ToolModule>> = {
   'swift-mt': () => import('./swift-mt/SwiftMtTool'),
   'bank-statement': () => import('./bank-statement/BankStatementTool'),
   mod11: () => import('./mod11/Mod11Tool'),
+  stopwatch: () => import('./stopwatch/StopwatchTool'),
+  timer: () => import('./timer/TimerTool'),
+  'random-colors': () => import('./random-colors/RandomColorsTool'),
+  palette: () => import('./palette/PaletteTool'),
 };
 
 export const toolModules = createModuleCache(toolLoaders);
