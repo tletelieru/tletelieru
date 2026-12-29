@@ -1,0 +1,18 @@
+---
+title: Random colors
+description: Generate random colors in HEX or RGB, lock the ones you like and copy one or all.
+---
+
+import ToolEmbed from '~/components/ToolEmbed.astro';
+
+Generate a set of colors, keep the ones you like and roll the rest again.
+
+<ToolEmbed slug="random-colors" />
+
+## Use
+
+Click a color to copy it. The lock keeps a color when you generate again, and **Palette** opens the [palette generator](/tletelieru/en/tools/web/palette/) with that color as the primary.
+
+## Randomness
+
+Each channel comes from `crypto.getRandomValues`, so every one of the 16.7 million sRGB colors is equally likely.

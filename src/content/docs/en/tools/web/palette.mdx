@@ -1,0 +1,33 @@
+---
+title: Color palette generator
+description: Turn one color into primary, complementary, analogous and triadic palettes with ten tones each, ready for CSS, JSON or MUI.
+---
+
+import ToolEmbed from '~/components/ToolEmbed.astro';
+
+Pick a primary color, or a random one, to get four palettes with tones from 900 to 50.
+
+<ToolEmbed slug="palette" />
+
+## Pick a color
+
+The strip shows the ten tones of the current color: click one to make it the new primary. Drag inside the panel to change saturation and brightness, and use the bar below for the hue. The palettes follow while you drag. With the keyboard, the arrow keys move the panel by 1%, or by 10% with Shift.
+
+## Palettes
+
+| Palette       | Hue shift      |
+| ------------- | -------------- |
+| Primary       | 0°             |
+| Complementary | 180°           |
+| Analogous     | −30° and +30°  |
+| Triadic       | +60° and +120° |
+
+The circle marks the exact base color of each row. Click any tone to copy it. The hue shifts follow the Material 2 color tool; a classic triad uses 120° and 240° instead.
+
+## Tones
+
+The base takes the tone of the closest color in the Material palettes, compared with CIEDE2000. The other nine tones follow that palette, adjusted to the lightness, chroma and hue of your color. In a check of eight colors against the Material 2 tool, every tone was within 2 points per RGB channel.
+
+## Export
+
+Export one row or all of them as CSS variables, JSON or a MUI `palette` object. MUI output is always HEX; `light` and `dark` are two tones away from `main`.

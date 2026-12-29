@@ -1,0 +1,22 @@
+---
+title: Temporizador
+description: Cuenta regresiva desde cualquier duración, con sonido, notificación opcional y el tiempo restante en el título de la pestaña.
+---
+
+import ToolEmbed from '~/components/ToolEmbed.astro';
+
+Define una duración o usa un acceso rápido, y recibe un aviso cuando termine.
+
+<ToolEmbed slug="timer" />
+
+## Avisos
+
+El sonido se reproduce al final si **Sonido** está activo. **Notificación** pide permiso al navegador la primera vez.
+
+## Compartir un temporizador
+
+La duración, en segundos, queda en la URL: `?duration=1500` abre un temporizador de 25 minutos. No parte solo, porque los navegadores solo permiten sonido después de un clic.
+
+## Pestañas en segundo plano
+
+La cuenta sigue en una pestaña en segundo plano. Recargar o cerrar la página la detiene, y no puede sonar mientras el computador está suspendido.

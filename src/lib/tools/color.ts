@@ -11,6 +11,12 @@ export interface Hsl {
   l: number;
 }
 
+export interface Hsv {
+  h: number;
+  s: number;
+  v: number;
+}
+
 export interface Oklch {
   l: number;
   c: number;
@@ -113,6 +119,25 @@ export function rgbToHsl({ r, g, b }: Rgba): Hsl {
   else if (max === green) hue = (blue - red) / delta + 2;
   else hue = (red - green) / delta + 4;
   return { h: (hue * 60 + 360) % 360, s: sat * 100, l: light * 100 };
+}
+
+export function rgbToHsv(color: Rgba): Hsv {
+  const max = Math.max(color.r, color.g, color.b);
+  const min = Math.min(color.r, color.g, color.b);
+  return {
+    h: rgbToHsl(color).h,
+    s: max === 0 ? 0 : ((max - min) / max) * 100,
+    v: (max / 255) * 100,
+  };
+}
+
+export function hsvToRgb({ h, s, v }: Hsv): Rgba {
+  const channel = (offset: number) => {
+    const k = (offset + h / 60) % 6;
+    const value = (v / 100) * (1 - (s / 100) * Math.max(0, Math.min(k, 4 - k, 1)));
+    return Math.round(value * 255);
+  };
+  return { r: channel(5), g: channel(3), b: channel(1), a: 1 };
 }
 
 function toLinear(channel: number): number {
