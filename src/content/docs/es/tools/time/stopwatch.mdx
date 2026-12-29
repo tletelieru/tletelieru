@@ -1,0 +1,18 @@
+---
+title: Cronómetro
+description: Mide el tiempo con vueltas, pausa y continuación, exacto incluso con la pestaña en segundo plano.
+---
+
+import ToolEmbed from '~/components/ToolEmbed.astro';
+
+Inicia el reloj, marca vueltas y cópialas al terminar.
+
+<ToolEmbed slug="stopwatch" />
+
+## Vueltas
+
+Cada línea trae el número de vuelta, el parcial y el total, separados por tabulaciones, así que se pega en una planilla como tres columnas.
+
+## Exactitud
+
+El tiempo sale de marcas de reloj, no de contar pulsos. Una pestaña en segundo plano o un equipo lento no lo atrasan. Al recargar la página se reinicia.

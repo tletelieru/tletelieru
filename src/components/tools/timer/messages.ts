@@ -1,0 +1,38 @@
+import { defineMessages } from '~/i18n/react';
+
+export const timerMessages = defineMessages({
+  en: {
+    time: 'Time left',
+    hours: 'Hours',
+    minutes: 'Minutes',
+    seconds: 'Seconds',
+    presets: 'Presets',
+    preset: (minutes: number) => `${minutes} min`,
+    start: 'Start',
+    pause: 'Pause',
+    resume: 'Resume',
+    reset: 'Reset',
+    addMinute: '+1 min',
+    sound: 'Sound',
+    notification: 'Notification',
+    blocked: 'The browser blocked notifications. Allow them in the site settings.',
+    done: 'Time is up',
+  },
+  es: {
+    time: 'Tiempo restante',
+    hours: 'Horas',
+    minutes: 'Minutos',
+    seconds: 'Segundos',
+    presets: 'Accesos rápidos',
+    preset: (minutes: number) => `${minutes} min`,
+    start: 'Iniciar',
+    pause: 'Pausar',
+    resume: 'Continuar',
+    reset: 'Reiniciar',
+    addMinute: '+1 min',
+    sound: 'Sonido',
+    notification: 'Notificación',
+    blocked: 'El navegador bloqueó las notificaciones. Permítelas en la configuración del sitio.',
+    done: 'Se acabó el tiempo',
+  },
+});

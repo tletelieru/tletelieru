@@ -9,6 +9,8 @@ import {
   toOklchString,
   toRgbString,
   type Rgba,
+  hsvToRgb,
+  rgbToHsv,
 } from './color';
 
 function color(input: string): Rgba {
@@ -76,4 +78,15 @@ describe('contrast', () => {
   it('blends translucent foregrounds over the background', () => {
     expect(contrast(color('#00000000'), color('#fff')).ratio).toBeCloseTo(1, 5);
   });
+});
+
+describe('HSV', () => {
+  it.each(['#7b4fa6', '#ff0000', '#00e5a0', '#000000', '#ffffff', '#808080', '#0014ff'])(
+    'round-trips %s',
+    (hex) => {
+      const parsed = parseColor(hex);
+      if (!parsed.ok) throw new Error(hex);
+      expect(toHex(hsvToRgb(rgbToHsv(parsed.color)))).toBe(hex);
+    },
+  );
 });

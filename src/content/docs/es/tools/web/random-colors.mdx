@@ -1,0 +1,18 @@
+---
+title: Colores aleatorios
+description: Genera colores aleatorios en HEX o RGB, bloquea los que te gusten y copia uno o todos.
+---
+
+import ToolEmbed from '~/components/ToolEmbed.astro';
+
+Genera un grupo de colores, conserva los que te gusten y vuelve a sortear el resto.
+
+<ToolEmbed slug="random-colors" />
+
+## Uso
+
+Haz clic en un color para copiarlo. El candado conserva un color al generar de nuevo, y **Paleta** abre el [generador de paletas](/tletelieru/es/tools/web/palette/) con ese color como primario.
+
+## Azar
+
+Cada canal sale de `crypto.getRandomValues`, así que los 16,7 millones de colores sRGB tienen la misma probabilidad.

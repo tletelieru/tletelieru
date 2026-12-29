@@ -1,0 +1,18 @@
+---
+title: Stopwatch
+description: Measure elapsed time with laps, pause and resume, accurate even with the tab in the background.
+---
+
+import ToolEmbed from '~/components/ToolEmbed.astro';
+
+Start the clock, mark laps and copy them when you are done.
+
+<ToolEmbed slug="stopwatch" />
+
+## Laps
+
+Each line has the lap number, its split and the total, separated by tabs, so it pastes into a spreadsheet as three columns.
+
+## Accuracy
+
+Time comes from clock marks, not from counting ticks. A tab in the background or a slow device does not delay it. Reloading the page resets it.
